@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def validate(config, require_updates=False, platform="mac"):
+def validate(config, require_updates=False):
     if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", config.get("version", "")):
         raise ValueError("version must be a three-part release number, e.g. 0.2.0")
     if type(config.get("build")) is not int or config["build"] < 1:
@@ -31,7 +31,7 @@ def validate(config, require_updates=False, platform="mac"):
             valid_key = False
         if not valid_key:
             raise ValueError("sparklePublicKey must be a base64-encoded 32-byte Ed25519 public key")
-    elif require_updates and platform == "mac":
+    elif require_updates:
         raise ValueError("Generate a Sparkle signing key and set sparklePublicKey in release.json")
     return config
 
@@ -62,10 +62,9 @@ def main():
     parser.add_argument("command", choices=["validate", "mac-plist", "get"])
     parser.add_argument("value", nargs="?")
     parser.add_argument("--require-updates", action="store_true")
-    parser.add_argument("--platform", choices=["mac", "windows"], default="mac")
     args = parser.parse_args()
     try:
-        config = validate(json.loads((ROOT / "release.json").read_text()), args.require_updates, args.platform)
+        config = validate(json.loads((ROOT / "release.json").read_text()), args.require_updates)
         if args.command == "mac-plist":
             if not args.value:
                 parser.error("mac-plist requires an output path")

@@ -76,13 +76,5 @@ class ReleaseAssetTests(unittest.TestCase):
         self.assertEqual([r["source"] for r in rules], ["/other"])
         self.assertEqual(json.loads((self.site / "app/downloads.json").read_text())["mac"]["file"], "/assets/SmartNotch.dmg")
 
-    def test_unversioned_setup_route_can_follow_a_new_release(self):
-        route = "/updates/windows/win-x64/SmartNotch-win-Setup.exe"
-        self.stage(route, name="SmartNotch-Windows-x64-Setup.exe")
-        self.archive.write_bytes(b"new installer")
-        self.stage(route, "0.2.1", "SmartNotch-Windows-x64-Setup.exe")
-        self.assertEqual(read_registry(self.site)["routes"][route]["version"], "0.2.1")
-
-
 if __name__ == "__main__":
     unittest.main()

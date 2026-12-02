@@ -33,9 +33,6 @@ class ReleaseTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         validate({**self.config, field: value}, require_updates=True)
 
-    def test_windows_release_does_not_require_mac_key(self):
-        validate({**self.config, "sparklePublicKey": None}, require_updates=True, platform="windows")
-
     def test_plist_uses_monotonic_build_and_does_not_enable_silent_install(self):
         info = mac_plist(validate(self.config, True))
         self.assertEqual(info["CFBundleVersion"], "2")

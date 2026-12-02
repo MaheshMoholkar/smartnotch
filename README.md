@@ -1,6 +1,6 @@
 # SmartNotch
 
-A local desktop workspace for reading aloud, stepping through cards, and taking notes. Available for Mac and Windows, with a Linux preview. The Mac edition requires macOS 14 or later; building it requires Swift 6.2 or later.
+A local desktop workspace for reading aloud, stepping through cards, and taking notes. SmartNotch requires macOS 14 or later. Building it requires Swift 6.2 or later.
 
 To install on an Apple silicon Mac, open **SmartNotch.dmg** and drag SmartNotch into Applications. If macOS blocks the first launch, go to **System Settings → Privacy & Security → Open Anyway**. Content and preferences save automatically on this Mac.
 
@@ -58,16 +58,6 @@ Local data: `~/Library/Application Support/MaheshLabs/SmartNotch/session.json`. 
 
 The popup is not guaranteed to be hidden from screen capture. Share an intended application window or tab and check the result from a receiving device. Apple's documentation describes `NSWindow.SharingType.none` as a legacy constant that macOS no longer uses: <https://developer.apple.com/documentation/appkit/nswindow/sharingtype-swift.enum>.
 
-## Windows
-
-See the [Windows project](windows/README.md) for supported features and portable build instructions.
-
-## Linux preview
-
-See the [Linux project](linux/README.md) for the Qt desktop app, source installer, X11 and Wayland compatibility, shortcuts, and build instructions. Read, Cards, Notes, local saving, and per-section appearance are supported. Voice following remains Mac-only; Linux updates are manual.
-
-Run `python3 scripts/package_linux.py` to create `dist/linux/SmartNotch-Linux.tar.gz` and stage the verified source installer and SHA-256 checksum under `dist/github-release/<version>/`. The landing page receives download metadata and a small checksum file only. Python 3.10–3.14 and internet access are needed during installation. The Linux CI workflow tests the GUI under Xvfb and builds an additional native x64 portable artifact on Ubuntu.
-
 ## Source repository and downloads
 
 This is one monorepo. Keep the following source together in a single public GitHub repository:
@@ -75,14 +65,12 @@ This is one monorepo. Keep the following source together in a single public GitH
 | Path | Purpose |
 | --- | --- |
 | `Sources/`, `Tests/`, `Package.swift`, `Assets/` | Swift macOS app and tests |
-| `windows/` | .NET/WPF Windows app and Velopack packaging |
-| `linux/` | Python/PySide6 Linux preview and source installer |
 | `landing/` | Next.js website, small update feeds, release routing registry |
-| `scripts/`, `.github/`, `release.json` | Shared packaging, verification, and CI |
+| `scripts/`, `release.json` | Packaging and verification |
 
 Installers and archives belong in **GitHub Releases**, not source commits or Vercel uploads. Existing local binaries are preserved under `dist/website-downloads/`, and upload-ready copies are under `dist/github-release/0.2.0/`. Both are ignored by Git. Website builds reject bundled release binaries.
 
-The original `landing/.git` contains no commits or remotes. Its metadata was backed up under `dist/repository-backups/`. Run `zsh scripts/prepare-source-repository.sh` once in your Terminal to move that metadata to the root; the script refuses to overwrite an existing root repository. See [UPDATES.md](UPDATES.md) for manual GitHub setup and release publishing. Set the Vercel project's Root Directory to `landing`; deploy it yourself after the release URLs are configured.
+See [UPDATES.md](UPDATES.md) for release publishing. Set the Vercel project's Root Directory to `landing`; deploy it yourself after the release URLs are configured.
 
 ## Development
 
@@ -96,11 +84,9 @@ The packaging script builds the app and writes the drag-to-Applications image to
 
 ## In-app updates
 
-Mac uses Sparkle; Windows uses Velopack. Both expose **Check for Updates…** and an automatic-check preference. Mac uses Sparkle’s update window; Windows shows background availability in the editor and lets users download, then choose when to restart. Failed downloads leave the running version intact. Updates save pending content before restarting. Data directories and the Mac bundle identifier are unchanged.
+SmartNotch uses Sparkle and offers **Check for Updates…** and an automatic-check preference. Failed downloads leave the running version intact. Updates save pending content before restarting.
 
 The update host is configured as `https://smartnotch.vercel.app/updates`, and the Mac public key is configured. The floating panel and editor show an **Update available** button when a newer version is detected. Distribution packaging fails early if required configuration is missing. Verified installers and update packages are staged under `dist/github-release/<version>/` for manual GitHub Release uploads. Vercel serves the website and small update feeds; compatibility redirects preserve existing app-update URLs.
-
-Run `./scripts/package-windows.sh` to cross-build the Windows x64 installer from this Mac, or pass `win-arm64` for ARM64. After checksum and architecture verification, the command stages GitHub release assets and copies only the small update feed to the landing page. Windows is required to test installation and UI behavior, but not to create the package.
 
 See [UPDATES.md](UPDATES.md) for dependency downloads, Keychain signing-key setup, packaging, publication, and an end-to-end verification checklist. Existing 0.1.0 installations require one manual install of an updater-enabled release.
 

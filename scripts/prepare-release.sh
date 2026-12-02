@@ -22,4 +22,4 @@ file.write_text(json.dumps(config, indent=2) + '\n')
 print('Saved the public key. The private key remains in Keychain.')
 PY
 ./scripts/package-update.sh
-echo 'Mac assets are ready in dist/github-release. Prepare other platforms, upload the assets to a GitHub Release, then configure its URL before deploying landing/ yourself.'
+echo 'Mac assets are ready in dist/github-release. Upload the assets to a GitHub Release, then configure its URL before deploying landing/ yourself.'

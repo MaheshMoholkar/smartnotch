@@ -52,14 +52,6 @@ for (const [, url] of appcast.matchAll(/\burl="([^"]+)"/g)) {
   const route = new URL(url).pathname;
   if (!registry.routes[route]) errors.push(`Unregistered Mac archive: ${route}`);
 }
-for (const runtime of await readdir(path.join(site, 'public/updates/windows'))) {
-  const prefix = `/updates/windows/${runtime}/`;
-  const feed = await json(`public${prefix}releases.win.json`);
-  for (const asset of feed.Assets) {
-    const entry = registry.routes[prefix + asset.FileName];
-    if (!entry || entry.sha256.toLowerCase() !== asset.SHA256.toLowerCase()) errors.push(`Unregistered or mismatched Windows package: ${prefix}${asset.FileName}`);
-  }
-}
 
 if (pending.length) {
   const message = `GitHub release URL pending for ${[...new Set(pending)].join(', ')}. Configure it before deploying.`;

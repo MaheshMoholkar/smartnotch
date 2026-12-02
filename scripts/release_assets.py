@@ -55,7 +55,7 @@ def stage_asset(source, route, version, asset_name=None, site=SITE, output=OUTPU
     record = {"version": version, "asset": name, "sha256": digest}
     registry = read_registry(site)
     previous = registry["routes"].get(route)
-    immutable_route = route.startswith("/updates/") and route.lower().endswith((".dmg", ".nupkg"))
+    immutable_route = route.startswith("/updates/") and route.lower().endswith(".dmg")
     if previous and immutable_route and previous != record:
         raise ValueError(f"Never replace a versioned update route: {route}")
     destination = output / version / name
@@ -86,12 +86,9 @@ def render_routes(site=SITE):
     write_json(config_path, config)
     manifest = site / "app/downloads.json"
     downloads = json.loads(manifest.read_text(encoding="utf-8-sig"))
-    aliases = {"mac": "/assets/SmartNotch.dmg", "windows": "/assets/SmartNotch-Windows-x64-Setup.exe",
-               "linux": "/assets/SmartNotch-Linux.tar.gz"}
-    for platform, route in aliases.items():
-        entry = routes.get(route)
-        if not entry or platform not in downloads:
-            continue
+    route = "/assets/SmartNotch.dmg"
+    entry = routes.get(route)
+    if entry and "mac" in downloads:
         base = registry["releases"].get(entry["version"])
-        downloads[platform]["file"] = release_base(base) + "/" + entry["asset"] if base else route
+        downloads["mac"]["file"] = release_base(base) + "/" + entry["asset"] if base else route
     write_json(manifest, downloads)
