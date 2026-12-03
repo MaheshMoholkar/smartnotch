@@ -4,7 +4,7 @@
     "system": "macOS 14.0 or later",
     "architecture": "Apple silicon (ARM64)",
     "format": "DMG",
-    "file": "/assets/SmartNotch.dmg",
+    "file": "https://github.com/MaheshMoholkar/smartnotch/releases/download/v1.0.0/SmartNotch.dmg",
     "version": "1.0.0",
     "inAppUpdates": true
   }

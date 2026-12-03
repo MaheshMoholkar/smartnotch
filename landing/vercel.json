@@ -19,5 +19,16 @@
       ]
     }
   ],
-  "redirects": []
+  "redirects": [
+    {
+      "source": "/assets/SmartNotch.dmg",
+      "destination": "https://github.com/MaheshMoholkar/smartnotch/releases/download/v1.0.0/SmartNotch.dmg",
+      "permanent": false
+    },
+    {
+      "source": "/updates/mac/SmartNotch-1.0.0.dmg",
+      "destination": "https://github.com/MaheshMoholkar/smartnotch/releases/download/v1.0.0/SmartNotch-1.0.0.dmg",
+      "permanent": false
+    }
+  ]
 }
