@@ -1,7 +1,7 @@
 {
   "name": "smartnotch-ad",
   "version": "1.0.0",
-  "description": "Existing SmartNotch ad with recorded footage replaced by generated mockups",
+  "description": "SmartNotch launch film \u2014 generated UI, generated soundtrack",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -29,9 +29,10 @@
     "studio": "remotion studio src/index.ts --webpack-poll=1000",
     "bundle": "remotion bundle src/index.ts --out-dir=../dist/ad-bundle",
     "check": "tsc --noEmit",
-    "render": "python3 scripts/render_existing.py",
+    "render": "python3 scripts/render_launch.py",
     "preview": "node scripts/preview.mjs",
-    "stage:website": "python3 scripts/stage_website.py"
+    "stage:website": "python3 scripts/stage_website.py",
+    "music": "node scripts/music.mjs"
   },
   "allowScripts": {
     "esbuild": false

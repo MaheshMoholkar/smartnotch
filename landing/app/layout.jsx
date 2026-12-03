@@ -1,18 +1,18 @@
 import './globals.css';
 
+const title = 'SmartNotch: your words, a glance away';
+const description = 'A teleprompter, question cards and notes that live under your MacBook’s notch. Free for Mac. No subscription, no account.';
+
 export const metadata = {
-  title: 'SmartNotch — Your words. A glance away.',
-  description: 'A little workspace right under your camera. Keep scripts, cue cards, and notes close, stay present, and sound like yourself. For Mac.',
+  metadataBase: new URL('https://smartnotch.vercel.app'),
+  title,
+  description,
   icons: { icon: '/assets/icon.png', apple: '/assets/icon.png' },
-  openGraph: {
-    title: 'SmartNotch — Your words. A glance away.',
-    description: 'Your script, talking points, and notes. Right under your camera. For Mac.',
-    type: 'website',
-    images: [{ url: 'https://smartnotch.vercel.app/assets/read-preview.jpg', width: 880, height: 366, alt: 'SmartNotch desktop teleprompter' }],
-  },
+  openGraph: { title, description, type: 'website', images: [{ url: '/assets/film-poster.jpg', width: 1280, height: 720, alt: 'SmartNotch' }] },
+  twitter: { card: 'summary_large_image', title, description, images: ['/assets/film-poster.jpg'] },
 };
 
-export const viewport = { colorScheme: 'dark', themeColor: '#0b0d0c' };
+export const viewport = { colorScheme: 'dark', themeColor: '#08090a' };
 
 export default function RootLayout({ children }) {
   return <html lang="en"><body>{children}</body></html>;

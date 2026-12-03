@@ -24,8 +24,8 @@ def main():
     audio = next((stream for stream in info['streams'] if stream['codec_type'] == 'audio'), None)
     if (video['codec_name'] != 'h264' or video['width'] != 1920 or video['height'] != 1080
             or video['r_frame_rate'] != '30/1' or video['pix_fmt'] != 'yuv420p'
-            or abs(float(info['format']['duration']) - 20) > 0.05 or audio is None):
-        raise SystemExit('Expected the complete 20-second, 1080p30 H.264 ad with audio.')
+            or abs(float(info['format']['duration']) - 39) > 0.05 or audio is None):
+        raise SystemExit('Expected the complete 39-second, 1080p30 H.264 ad with audio.')
     with TemporaryDirectory(prefix='smartnotch-stage-', dir=master.parent) as temporary:
         stage(master, Path(temporary))
 
@@ -35,7 +35,7 @@ def stage(master, output):
     poster = output / 'film-poster.jpg'
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(master),
                     '-map', '0:v:0', '-map', '0:a:0', '-c', 'copy', '-movflags', '+faststart', str(movie)], check=True)
-    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', '6.5', '-i', str(master),
+    subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-ss', '3.0', '-i', str(master),
                     '-vf', 'scale=1280:720', '-frames:v', '1', '-q:v', '3', str(poster)], check=True)
     if movie.stat().st_size > 10 * 1024 * 1024:
         raise SystemExit('The website video exceeds the 10 MiB asset budget; encode a smaller copy first.')
