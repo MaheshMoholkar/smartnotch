@@ -1,22 +1,15 @@
 {
-  "releases": {
-    "0.2.0": "https://github.com/MaheshMoholkar/smartnotch/releases/download/v0.2.0"
-  },
+  "releases": {},
   "routes": {
-    "/updates/mac/SmartNotch-0.2.0.dmg": {
-      "version": "0.2.0",
-      "asset": "SmartNotch-0.2.0.dmg",
-      "sha256": "509575e26292a480f3f60ed8addf50c2c0b88fd8d4b414902c5a0275c5767d2e"
+    "/updates/mac/SmartNotch-1.0.0.dmg": {
+      "version": "1.0.0",
+      "asset": "SmartNotch-1.0.0.dmg",
+      "sha256": "6ec83fdbe3fb810adf81a2eb2064af55850f1f3acfad5c89bf241a7a00cdf8e5"
     },
     "/assets/SmartNotch.dmg": {
-      "version": "0.2.0",
+      "version": "1.0.0",
       "asset": "SmartNotch.dmg",
-      "sha256": "509575e26292a480f3f60ed8addf50c2c0b88fd8d4b414902c5a0275c5767d2e"
-    },
-    "/assets/SmartNotch.zip": {
-      "version": "0.2.0",
-      "asset": "SmartNotch.zip",
-      "sha256": "19370fd442eced7376ce995c0f6405c159add9b2f1b44be60f75c08213f917c7"
+      "sha256": "6ec83fdbe3fb810adf81a2eb2064af55850f1f3acfad5c89bf241a7a00cdf8e5"
     }
   }
 }
