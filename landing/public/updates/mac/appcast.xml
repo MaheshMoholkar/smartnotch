@@ -4,8 +4,8 @@
     <title>SmartNotch Updates</title>
     <item>
       <title>SmartNotch 1.0.0</title>
-      <pubDate>Thu, 03 Dec 2026 07:34:41 +0000</pubDate>
-      <sparkle:version>3</sparkle:version>
+      <pubDate>Thu, 03 Dec 2026 07:38:29 +0000</pubDate>
+      <sparkle:version>4</sparkle:version>
       <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0.0</sparkle:minimumSystemVersion>
       <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
@@ -17,7 +17,7 @@
 - Download updates in the app and choose when to install and restart.
 - Keep scripts, cards, notes, reading position, and settings between updates.
 </description>
-      <enclosure sparkle:edSignature="PbonEvgP850lHKy1qrhuyixVitZTREIlqLryMmi/HewvE+cWpULA6D6a8psM2FyCzZqgcG2hz4PUvm9o1D5QBA==" length="1824533" url="https://smartnotch.vercel.app/updates/mac/SmartNotch-1.0.0.dmg" type="application/octet-stream" />
+      <enclosure sparkle:edSignature="58EVt9MQhFgmijXY+7CrTbwqsIQ6JtCPs959eQjFX71OTGhrA8UB4eCtG+McI8Ub6bby0+k4pcbxwIlTr8cBDw==" length="1856249" url="https://smartnotch.vercel.app/updates/mac/SmartNotch-1.0.0.dmg" type="application/octet-stream" />
     </item>
   </channel>
 </rss>

@@ -6,12 +6,12 @@
     "/updates/mac/SmartNotch-1.0.0.dmg": {
       "version": "1.0.0",
       "asset": "SmartNotch-1.0.0.dmg",
-      "sha256": "6ec83fdbe3fb810adf81a2eb2064af55850f1f3acfad5c89bf241a7a00cdf8e5"
+      "sha256": "1fc175335d5703f1f04c7f3b5745e8fa4d12d968cb22f2b4c6d4276dfa89553c"
     },
     "/assets/SmartNotch.dmg": {
       "version": "1.0.0",
       "asset": "SmartNotch.dmg",
-      "sha256": "6ec83fdbe3fb810adf81a2eb2064af55850f1f3acfad5c89bf241a7a00cdf8e5"
+      "sha256": "1fc175335d5703f1f04c7f3b5745e8fa4d12d968cb22f2b4c6d4276dfa89553c"
     }
   }
 }

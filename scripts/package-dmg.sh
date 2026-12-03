@@ -12,9 +12,13 @@ mkdir "$staging/volume"
 ditto dist/SmartNotch.app "$staging/volume/SmartNotch.app"
 ln -s /Applications "$staging/volume/Applications"
 
-hdiutil makehybrid -hfs -hfs-volume-name SmartNotch \
-    -o "$staging/SmartNotch-hfs.dmg" "$staging/volume"
-hdiutil convert "$staging/SmartNotch-hfs.dmg" -format UDZO -o "$staging/SmartNotch.dmg"
+# hdiutil create keeps the bundle byte-identical; makehybrid added FinderInfo
+# attributes that fail strict code-signature checks once the app is copied out.
+hdiutil create -volname SmartNotch -srcfolder "$staging/volume" -fs HFS+ \
+    -format UDZO -ov "$staging/SmartNotch.dmg"
 hdiutil verify "$staging/SmartNotch.dmg"
+mount=$(hdiutil attach -nobrowse -readonly "$staging/SmartNotch.dmg" | grep -o '/Volumes/.*' | head -1)
+codesign --verify --deep --strict "$mount/SmartNotch.app" || { hdiutil detach "$mount" -quiet; echo 'App inside the DMG fails strict verification.' >&2; exit 1; }
+hdiutil detach "$mount" -quiet
 mv -f "$staging/SmartNotch.dmg" dist/SmartNotch.dmg
 echo "Packaged $PWD/dist/SmartNotch.dmg"
