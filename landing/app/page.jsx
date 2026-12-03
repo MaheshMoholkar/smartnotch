@@ -1,25 +1,14 @@
 import downloads from './downloads.json';
+import { Download, DownloadLink, InstallGuide } from './download';
 import Film from './film';
 import { Appearance, Icon, ModeShowcase, NotchHero } from './notch';
 
 const mac = downloads.mac;
 
-function Download({ big = false }) {
-  return (
-    <div className={`download ${big ? 'big' : ''}`}>
-      <a className="cta" href={mac.file}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-        Download for Mac
-      </a>
-      <span className="req">Free · v{mac.version} · {mac.system} · Apple silicon</span>
-    </div>
-  );
-}
-
 const FAQ = [
   ['Is it really free?', 'Yes. No subscription, no account, no trial. Download it and use it.'],
   ['Which Macs does it run on?', `Apple silicon Macs on ${mac.system}. A notch isn’t required: on displays without one, a thin hover strip at the top edge opens the popup.`],
-  ['macOS says it can’t open the app. What do I do?', 'Open SmartNotch.dmg and drag the app into Applications. This release isn’t notarized yet, so on first launch go to System Settings → Privacy & Security and choose Open Anyway.'],
+  ['macOS says it can’t open the app. What do I do?', 'Open SmartNotch.dmg and drag the app into Applications. This release isn’t notarized by Apple yet, so the first launch shows “SmartNotch Not Opened”. Click Done, then go to System Settings → Privacy & Security, scroll to Security and click Open Anyway. You only do this once.'],
   ['Where are my scripts and notes stored?', 'On your Mac. Everything saves automatically and works offline. Voice mode uses Apple’s on-device speech recognition: English (US), English (India) or Hindi (India).'],
   ['Will people see it when I share my screen?', 'It can appear in screen recordings and full-screen shares. Share a single window or tab and check what your audience sees before you go live.'],
   ['Can I bring my own text?', 'Import .txt or .md files into Read or Notes. Import a list into Cards and every non-empty line becomes a card. Export back to text any time.'],
@@ -28,11 +17,11 @@ const FAQ = [
 
 export default function Home() {
   return (
-    <>
+    <InstallGuide>
       <header className="nav">
         <a href="#top" className="brand"><img src="/assets/icon.png" width="28" height="28" alt="" />SmartNotch</a>
         <nav><a href="#modes">Features</a><a href="#film">Film</a><a href="#faq">FAQ</a></nav>
-        <a className="nav-cta" href={mac.file}>Download</a>
+        <DownloadLink className="nav-cta">Download</DownloadLink>
       </header>
 
       <main id="top">
@@ -111,6 +100,6 @@ export default function Home() {
         <a href="https://github.com/MaheshMoholkar/smartnotch">GitHub</a>
         <a href="https://github.com/MaheshMoholkar/smartnotch/releases">Release notes</a>
       </footer>
-    </>
+    </InstallGuide>
   );
 }

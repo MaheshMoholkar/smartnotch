@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+/* DMG window background, 660×420 points. Icons sit at (170,200) and (490,200), placed by scripts/dmg_settings.py. */
+* { margin: 0; box-sizing: border-box; }
+body { width: 660px; height: 420px; overflow: hidden; font-family: -apple-system, "SF Pro Display", sans-serif; color: #f3f6f4;
+  background: radial-gradient(ellipse at 50% -10%, #1b3a33 0%, #0e1514 55%, #0a0d0d 100%); position: relative; }
+h1 { position: absolute; top: 34px; width: 100%; text-align: center; font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
+h1 span { color: #66e8c2; }
+.arrow { position: absolute; left: 262px; top: 186px; width: 136px; height: 28px; }
+.hint { position: absolute; left: 34px; right: 34px; bottom: 26px; padding: 14px 18px; border-radius: 14px; background: #ffffff0d; border: 1px solid #ffffff1a; }
+.hint b { display: block; font-size: 12.5px; font-weight: 650; color: #66e8c2; margin-bottom: 5px; letter-spacing: .02em; }
+.hint p { font-size: 13px; line-height: 1.5; color: #c9d1cc; }
+.hint em { font-style: normal; color: #fff; font-weight: 600; }
+</style></head><body>
+<h1>Drag <span>SmartNotch</span> to Applications</h1>
+<svg class="arrow" viewBox="0 0 136 28" fill="none" stroke="#66e8c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 14h124" stroke-dasharray="2 9"/><path d="M118 5l10 9-10 9"/></svg>
+<div class="hint"><b>FIRST LAUNCH</b>
+<p>If macOS says it can’t verify SmartNotch, click <em>Done</em>. Then open <em>System Settings → Privacy &amp; Security</em>, scroll down and click <em>Open Anyway</em>. You only do this once.</p></div>
+</body></html>

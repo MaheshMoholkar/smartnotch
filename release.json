@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "build": 4,
+  "build": 5,
   "updateBaseURL": "https://smartnotch.vercel.app/updates",
   "sparklePublicKey": "BkXp+5aEu9vU9CPMlgekRwmcudtfz+nzfQGjcGTXNkg="
 }

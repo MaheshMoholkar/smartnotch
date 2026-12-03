@@ -202,3 +202,45 @@ button.round:hover { background: #ffffff20; }
   .hero-copy { margin-top: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* install guide */
+.req-help { padding: 0; color: var(--accent); font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.guide-back { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: #000a; backdrop-filter: blur(10px); animation: fade .2s ease; }
+.guide { position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 30px 30px 24px; border-radius: 26px;
+  background: #121515; border: 1px solid var(--line); box-shadow: 0 40px 120px #000; animation: rise .3s cubic-bezier(.22,1,.36,1); }
+.guide-x { position: absolute; top: 16px; right: 16px; width: 34px; height: 34px; border-radius: 50%; background: #ffffff0d; color: var(--muted); }
+.guide-x:hover { color: var(--text); }
+.guide-kicker { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--accent); font-weight: 600; }
+.guide h3 { margin-top: 10px; font-size: 1.6rem; letter-spacing: -.03em; }
+.guide-lede { margin-top: 8px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.steps { list-style: none; counter-reset: s; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+.steps li { counter-increment: s; position: relative; padding: 16px 16px 16px 58px; border-radius: 18px; background: #ffffff06; border: 1px solid var(--line); display: grid; gap: 5px; }
+.steps li::before { content: counter(s); position: absolute; left: 16px; top: 15px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: #06231a; font-weight: 700; font-size: .9rem; }
+.steps b { font-size: 1rem; }
+.steps li > span { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.steps em { font-style: normal; color: var(--text); font-weight: 600; }
+.steps code { font-size: .85em; padding: 1px 6px; border-radius: 6px; background: #ffffff12; color: var(--text); }
+.mock { margin-top: 8px; border-radius: 12px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+.mock .hl, .mock.alert div span.hl { background: #0a84ff; color: #fff; box-shadow: 0 0 0 3px #0a84ff55; }
+.mock.drag { display: flex; align-items: center; gap: 18px; padding: 12px 18px; background: #e9ecef; color: #555; width: fit-content; }
+.mock.drag img { border-radius: 9px; }
+.mock.drag i { font-style: normal; font-size: 1.4rem; }
+.mock.drag .folder { width: 44px; height: 34px; border-radius: 5px; background: linear-gradient(#69b7f7, #3b93e6); position: relative; }
+.mock.drag .folder::before { content: ""; position: absolute; left: 3px; top: -5px; width: 16px; height: 7px; border-radius: 3px 3px 0 0; background: #69b7f7; }
+.mock.alert { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 14px; background: #2a2a2c; border: 1px solid #ffffff1a; max-width: 360px; }
+.mock.alert img { border-radius: 8px; }
+.mock.alert p { font-size: .78rem; color: #b8b8bd; line-height: 1.4; }
+.mock.alert p b { display: block; color: #fff; font-size: .85rem; margin-bottom: 2px; }
+.mock.alert div { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.mock.alert div span { text-align: center; padding: 6px; border-radius: 7px; font-size: .78rem; background: #ffffff1a; color: #fff; }
+.mock.settings { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; background: #2a2a2c; border: 1px solid #ffffff1a; }
+.mock.settings p { font-size: .8rem; color: #d6d6da; }
+.mock.settings span { flex: none; padding: 6px 12px; border-radius: 7px; font-size: .78rem; font-weight: 600; }
+.guide-link { width: fit-content; margin-top: 8px; font-size: .88rem; font-weight: 600; color: var(--accent); }
+.guide-link:hover { text-decoration: underline; }
+.guide-foot { margin-top: 18px; font-size: .82rem; color: #6f7873; text-align: center; }
+.guide-foot a { color: var(--text); text-decoration: underline; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+@media (max-width: 560px) { .guide { padding: 24px 18px 20px; } .steps li { padding-left: 52px; } }
